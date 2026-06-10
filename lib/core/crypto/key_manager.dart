@@ -1,6 +1,7 @@
+import 'dart:convert';
+import 'dart:math' show Random;
 import 'dart:typed_data';
 import 'package:pointycastle/export.dart';
-import 'dart:convert';
 
 class KeyManager {
   String? _publicKey;
@@ -44,12 +45,9 @@ class KeyManager {
   }
 
   Uint8List _generateSeed() {
-    final now = DateTime.now().microsecondsSinceEpoch;
-    final seed = Uint8List(32);
-    for (int i = 0; i < 32; i++) {
-      seed[i] = ((now >> (i % 8) * 8) ^ (i * 37)) & 0xFF;
-    }
-    return seed;
+    return Uint8List.fromList(
+      List.generate(32, (_) => Random.secure().nextInt(256)),
+    );
   }
 
   void loadFromStorage(String publicKey, String privateKey) {

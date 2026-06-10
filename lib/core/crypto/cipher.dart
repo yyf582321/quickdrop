@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'package:pointycastle/export.dart';
 
 class AesGcmCipher {
-  static const _keySize = 32; // AES-256
   static const _nonceSize = 12;
   static const _tagSize = 16;
   static final _rng = Random.secure();

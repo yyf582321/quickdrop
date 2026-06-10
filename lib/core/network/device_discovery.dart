@@ -4,11 +4,11 @@ import 'package:multicast_dns/multicast_dns.dart';
 class DeviceDiscovery {
   static const _serviceType = '_quickdrop._tcp.local.';
   MDnsClient? _client;
-  StreamSubscription<MdnsService>? _lookupSubscription;
-  final _discoveredDevices = StreamController<MdnsService>.broadcast();
+  StreamSubscription<PtrResourceRecord>? _lookupSubscription;
+  final _discoveredDevices = StreamController<PtrResourceRecord>.broadcast();
   bool _isRunning = false;
 
-  Stream<MdnsService> get onDeviceDiscovered => _discoveredDevices.stream;
+  Stream<PtrResourceRecord> get onDeviceDiscovered => _discoveredDevices.stream;
 
   Future<void> startDiscovery() async {
     if (_isRunning) return;
@@ -16,11 +16,13 @@ class DeviceDiscovery {
     await _client!.start();
     _isRunning = true;
     _lookupSubscription = _client!
-        .lookup(_serviceType, type: ResourceRecordType.pointer)
+        .lookup<PtrResourceRecord>(
+          ResourceRecordQuery.serverPointer(_serviceType),
+        )
         .listen(
-          (service) {
+          (record) {
             if (!_discoveredDevices.isClosed) {
-              _discoveredDevices.add(service);
+              _discoveredDevices.add(record);
             }
           },
           onError: (error) {
@@ -35,7 +37,7 @@ class DeviceDiscovery {
     _isRunning = false;
     await _lookupSubscription?.cancel();
     _lookupSubscription = null;
-    await _client?.stop();
+    _client?.stop();
     _client = null;
   }
 

@@ -40,4 +40,21 @@ class TransferTask {
       error: error ?? this.error,
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TransferTask &&
+          id == other.id &&
+          deviceId == other.deviceId &&
+          fileName == other.fileName &&
+          fileSize == other.fileSize &&
+          direction == other.direction &&
+          status == other.status &&
+          progress == other.progress &&
+          error == other.error;
+
+  @override
+  int get hashCode =>
+      Object.hash(id, deviceId, fileName, fileSize, direction, status, progress, error);
 }

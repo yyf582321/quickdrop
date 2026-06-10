@@ -52,4 +52,18 @@ class DeviceInfo {
         publicKey: json['publicKey'] as String,
         lastConnected: DateTime.parse(json['lastConnected'] as String),
       );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DeviceInfo &&
+          id == other.id &&
+          name == other.name &&
+          type == other.type &&
+          publicKey == other.publicKey &&
+          lastConnected == other.lastConnected &&
+          status == other.status;
+
+  @override
+  int get hashCode => Object.hash(id, name, type, publicKey, lastConnected, status);
 }

@@ -38,7 +38,7 @@ void main() {
       final packet =
           QuickDropProtocol.encodePairingRequest('pubkey123', 'My Phone');
       final decoded = QuickDropProtocol.decode(packet);
-      expect(decoded.type, MessageType.pairing_request);
+      expect(decoded.type, MessageType.pairingRequest);
       final map = jsonDecode(decoded.payload) as Map<String, dynamic>;
       expect(map['publicKey'], 'pubkey123');
       expect(map['deviceName'], 'My Phone');
@@ -62,14 +62,14 @@ void main() {
     test('should encode and decode clipboard text', () {
       final packet = QuickDropProtocol.encodeClipboardText('clip content');
       final decoded = QuickDropProtocol.decode(packet);
-      expect(decoded.type, MessageType.clipboard_text);
+      expect(decoded.type, MessageType.clipboardText);
       expect(decoded.payload, 'clip content');
     });
 
     test('should encode and decode pairing confirm', () {
       final packet = QuickDropProtocol.encodePairingConfirm('pubkey');
       final decoded = QuickDropProtocol.decode(packet);
-      expect(decoded.type, MessageType.pairing_confirm);
+      expect(decoded.type, MessageType.pairingConfirm);
       expect(decoded.payload, 'pubkey');
     });
 
@@ -78,7 +78,7 @@ void main() {
       final packet =
           QuickDropProtocol.encodeFileChunk('file1', 0, 3, binaryData);
       final decoded = QuickDropProtocol.decode(packet);
-      expect(decoded.type, MessageType.file_chunk);
+      expect(decoded.type, MessageType.fileChunk);
       expect(decoded.rawPayload, binaryData);
     });
 

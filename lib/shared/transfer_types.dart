@@ -1,6 +1,5 @@
 enum TransferDirection { send, receive }
 enum TransferStatus { pending, transferring, completed, failed, paused }
-enum MessageType { file, text, link, pairing_request, pairing_confirm }
 
 class TransferTask {
   final String id;

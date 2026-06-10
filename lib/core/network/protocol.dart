@@ -5,10 +5,10 @@ enum MessageType {
   text,
   file,
   link,
-  pairing_request,
-  pairing_confirm,
-  clipboard_text,
-  file_chunk,
+  pairingRequest,
+  pairingConfirm,
+  clipboardText,
+  fileChunk,
 }
 
 class DecodedMessage {
@@ -40,7 +40,7 @@ class QuickDropProtocol {
 
   static Uint8List encodeClipboardText(String text) {
     return _encode(
-      MessageType.clipboard_text,
+      MessageType.clipboardText,
       Uint8List.fromList(utf8.encode(text)),
     );
   }
@@ -67,7 +67,7 @@ class QuickDropProtocol {
       'chunkIndex': chunkIndex,
       'totalChunks': totalChunks,
     });
-    final header = _buildHeader(MessageType.file_chunk, metadata, chunkData);
+    final header = _buildHeader(MessageType.fileChunk, metadata, chunkData);
     return Uint8List.fromList([...header, ...chunkData]);
   }
 
@@ -75,14 +75,14 @@ class QuickDropProtocol {
     final payload =
         jsonEncode({'publicKey': publicKey, 'deviceName': deviceName});
     return _encode(
-      MessageType.pairing_request,
+      MessageType.pairingRequest,
       Uint8List.fromList(utf8.encode(payload)),
     );
   }
 
   static Uint8List encodePairingConfirm(String publicKey) {
     return _encode(
-      MessageType.pairing_confirm,
+      MessageType.pairingConfirm,
       Uint8List.fromList(utf8.encode(publicKey)),
     );
   }

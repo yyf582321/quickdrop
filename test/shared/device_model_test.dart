@@ -87,6 +87,25 @@ void main() {
       expect(a, equals(b));
       expect(a.hashCode, equals(b.hashCode));
     });
+
+    test('inequality with different fields', () {
+      final time = DateTime.parse('2024-06-10T12:00:00Z');
+      final a = DeviceInfo(
+        id: 'id-1',
+        name: 'Device A',
+        type: DeviceType.android,
+        publicKey: 'key-a',
+        lastConnected: time,
+      );
+      final b = DeviceInfo(
+        id: 'id-2',
+        name: 'Device B',
+        type: DeviceType.windows,
+        publicKey: 'key-b',
+        lastConnected: time,
+      );
+      expect(a, isNot(equals(b)));
+    });
   });
 
   group('TransferTask', () {
@@ -150,6 +169,24 @@ void main() {
       );
       expect(a, equals(b));
       expect(a.hashCode, equals(b.hashCode));
+    });
+
+    test('inequality with different fields', () {
+      final a = TransferTask(
+        id: 'task-1',
+        deviceId: 'device-1',
+        fileName: 'photo.jpg',
+        fileSize: 2048,
+        direction: TransferDirection.send,
+      );
+      final b = TransferTask(
+        id: 'task-2',
+        deviceId: 'device-2',
+        fileName: 'document.pdf',
+        fileSize: 4096,
+        direction: TransferDirection.receive,
+      );
+      expect(a, isNot(equals(b)));
     });
   });
 }

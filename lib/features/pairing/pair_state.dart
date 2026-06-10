@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 
 class PairingNotifier extends StateNotifier<List<DeviceInfo>> {
   final DeviceStore _store;
+  static const _uuid = Uuid();
 
   PairingNotifier(this._store) : super([]) {
     _loadDevices();
@@ -20,7 +21,7 @@ class PairingNotifier extends StateNotifier<List<DeviceInfo>> {
     required String publicKey,
   }) async {
     final device = DeviceInfo(
-      id: const Uuid().v4(),
+      id: _uuid.v4(),
       name: name,
       type: type,
       publicKey: publicKey,

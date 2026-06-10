@@ -5,12 +5,17 @@ import 'package:quickdrop/core/storage/device_store.dart';
 import 'package:quickdrop/shared/device_model.dart';
 
 void main() {
-  setUp(() async {
+  setUpAll(() {
     final dir = Directory.systemTemp.createTempSync('hive_test_');
     Hive.init(dir.path);
   });
 
-  tearDown(() async {
+  setUp(() async {
+    // Clean box before each test
+    await Hive.deleteBoxFromDisk('devices');
+  });
+
+  tearDownAll(() async {
     await Hive.close();
   });
 
@@ -50,6 +55,17 @@ void main() {
       final store = DeviceStore();
       final device = await store.getDevice('nonexistent');
       expect(device, isNull);
+    });
+
+    test('should clear all devices', () async {
+      final store = DeviceStore();
+      await store.saveDevice(DeviceInfo(
+        id: 'id1', name: 'D1', type: DeviceType.android,
+        publicKey: 'k1', lastConnected: DateTime.now(),
+      ));
+      await store.clear();
+      final devices = await store.getAllDevices();
+      expect(devices, isEmpty);
     });
   });
 }

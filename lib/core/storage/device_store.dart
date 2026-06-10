@@ -33,4 +33,9 @@ class DeviceStore {
     final box = await _box;
     await box.clear();
   }
+
+  Future<void> close() async {
+    final box = await _box;
+    await box.close();
+  }
 }

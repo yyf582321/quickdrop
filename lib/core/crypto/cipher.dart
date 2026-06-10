@@ -23,13 +23,13 @@ class AesGcmCipher {
 
     final input = Uint8List.fromList(utf8.encode(plaintext));
     final output = Uint8List(cipher.getOutputSize(input.length));
-    final len = cipher.processBytes(input, 0, input.length, output, 0);
-    cipher.doFinal(output, len);
+    var off = cipher.processBytes(input, 0, input.length, output, 0);
+    off += cipher.doFinal(output, off);
 
     // Output format: nonce(12 bytes) + ciphertext+tag
-    final result = Uint8List(_nonceSize + output.length);
+    final result = Uint8List(_nonceSize + off);
     result.setRange(0, _nonceSize, nonce);
-    result.setRange(_nonceSize, result.length, output);
+    result.setRange(_nonceSize, result.length, output.sublist(0, off));
     return base64Encode(result);
   }
 
@@ -48,10 +48,10 @@ class AesGcmCipher {
       ));
 
     final output = Uint8List(cipher.getOutputSize(encrypted.length));
-    final len = cipher.processBytes(encrypted, 0, encrypted.length, output, 0);
-    cipher.doFinal(output, len);
+    var off = cipher.processBytes(encrypted, 0, encrypted.length, output, 0);
+    off += cipher.doFinal(output, off);
 
-    return utf8.decode(output);
+    return utf8.decode(output.sublist(0, off));
   }
 
   static Uint8List _deriveKey(String secret) {

@@ -45,8 +45,9 @@ class KeyManager {
   }
 
   Uint8List _generateSeed() {
+    final rng = Random.secure();
     return Uint8List.fromList(
-      List.generate(32, (_) => Random.secure().nextInt(256)),
+      List.generate(32, (_) => rng.nextInt(256)),
     );
   }
 
